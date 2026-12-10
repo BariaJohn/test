@@ -42,6 +42,11 @@ body {
   user-select: none;
 }
 
+/* Floating Nav button hidden when not in mobile */
+.floating-nav-widget {
+  display: none;
+}
+
 /* Sticky Full-Width Header (Matches CareerFinder Navigation) */
 header {
   width: 100%;
@@ -59,7 +64,8 @@ header {
   padding: 0 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 24px;
 }
 
 .brand-link {
@@ -124,6 +130,7 @@ header {
 }
 
 .header-right {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -636,13 +643,13 @@ header {
   font-weight: 700;
 }
 
-.result-footer-row {
+.result-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
-  color: var(--slate-600);
-  padding-top: 8px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--slate-100);
 }
 
@@ -770,7 +777,7 @@ header {
   position: absolute;
   left: 11px;
   top: 12px;
-  bottom: 24px;
+  bottom: 88px;
   width: 2px;
   background: var(--slate-200);
 }
@@ -782,6 +789,7 @@ header {
   width: 2px;
   background: var(--brand-600);
   height: 0%;
+  max-height: calc(100% - 88px);
   transition: height 0.4s ease;
 }
 
@@ -883,42 +891,260 @@ header {
   transition: width 0.35s ease;
 }
 
-@media (max-width: 1024px) {
-  .stepper-sidebar {
-    display: none;
-  }
-}
-
-@media (max-width: 768px) {
+@media (max-width: 1080px) {
   body {
     height: auto;
     min-height: 100vh;
     overflow-y: auto;
     overflow-x: hidden;
   }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Move Assessment Progress ABOVE the question card */
+  .stepper-sidebar {
+    display: flex;
+    flex-direction: column;
+    order: -1;
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-bottom: 1px solid var(--slate-200);
+    padding: 18px 24px;
+  }
+
+  .step-meta {
+    display: none;
+  }
+
+  /* Hide the bottom Overall Progress box on Tablet & Mobile */
+  .overall-box {
+    display: none;
+  }
+
+  /* Lay out the 4 steps HORIZONTALLY side-by-side */
+  .timeline {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+    margin-top: 14px;
+  }
+
+  /* Hide the desktop vertical track & vertical purple fill */
+  .timeline-track,
+  .timeline-fill {
+    display: none;
+  }
+
+  /* Horizontal gray connecting track across all 4 circles */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: var(--slate-200);
+    z-index: 0;
+  }
+
+  /* Center each step circle and label */
+  .step-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Purple horizontal line connecting completed steps to the next circle */
+  .step-row.completed::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: calc(100% + 12px);
+    height: 2px;
+    background: var(--brand-600);
+    z-index: -1;
+  }
+
+  /* Prevent the last step from drawing a purple line past Step 4 */
+  .step-row:last-child::after {
+    display: none;
+  }
+
+  /* Hide Step 4 bullet list so header stays compact */
+  .step-sublist {
+    display: none;
+  }
+
+  .stage-column,
+  .card-stage {
+    height: auto;
+    overflow: visible;
+    flex: none;
+  }
+
+  .hobbies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
   .header-inner {
     padding: 0 18px;
   }
-  .header-nav {
-    display: none;
+
+  /* Hide top nav links AND burger menu on mobile */
+  .header-nav,
+  .mobile-menu-btn,
+  .mobile-nav {
+    display: none !important;
   }
-  .mobile-menu-btn {
-    display: flex;
-  }
+
   .hobbies-grid,
   .options-grid-2x2 {
     grid-template-columns: 1fr;
   }
+
   .likert-row {
     gap: 8px;
   }
+
   .result-two-col {
     grid-template-columns: 1fr;
   }
+
   .stage-column {
     padding: 10px 14px;
   }
+
   .presentation-card {
     padding: 16px;
+  }
+
+  /* Draggable Floating Compass Widget */
+  .floating-nav-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: fixed;
+    left: 16px;
+    bottom: 84px;
+    z-index: 9999;
+    touch-action: none;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  /* Fades out after 3s of inactivity or outside tap */
+  .floating-nav-widget.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .floating-compass-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-700), var(--indigo-700));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 25px rgba(109, 40, 217, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    padding: 0;
+  }
+
+  .compass-icon-box {
+    pointer-events: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: transform 0.2s ease;
+  }
+
+  .floating-compass-btn:active .compass-icon-box {
+    transform: scale(1.05);
+  }
+
+  /* Popup Navigation Menu */
+  .floating-nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 0;
+    background: #ffffff;
+    border: 1px solid var(--slate-200);
+    border-radius: 16px;
+    padding: 8px;
+    min-width: 175px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    z-index: 10000;
+  }
+
+  /* Flips BELOW the compass when near the top edge of the screen */
+  .floating-nav-menu.flip-down {
+    bottom: auto;
+    top: calc(100% + 10px);
+  }
+
+  /* Aligns to the RIGHT edge of the compass when near the right side of the screen */
+  .floating-nav-menu.align-right {
+    left: auto;
+    right: 0;
+  }
+
+  .floating-nav-widget.menu-open .floating-nav-menu {
+    display: flex;
+  }
+
+  .floating-menu-item {
+    background: transparent;
+    border: none;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--slate-700);
+    cursor: pointer;
+  }
+
+  .floating-menu-item.active,
+  .floating-menu-item:hover {
+    background: var(--brand-50);
+    color: var(--brand-700);
   }
 }

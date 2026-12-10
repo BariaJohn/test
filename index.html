@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-
   <!-- Full-Width Sticky Header (Matches CareerFinder Navigation) -->
   <header>
     <div class="header-inner">
@@ -100,7 +99,7 @@
           <div class="step-row" data-step="3">
             <div class="step-circle">✓</div>
             <div>
-              <div class="step-title">YOUR CAREER MATCH</div>
+              <div class="step-title">CAREER MATCH</div>
               <div class="step-meta">Role match &amp; achievement path</div>
               <ul class="step-sublist">
                 <li>• Best-fit role &amp; specialty variations</li>
@@ -122,6 +121,24 @@
         </div>
       </div>
     </aside>
+  </div>
+  
+  <!-- Floating Nav button -->
+  <div id="floating-nav-widget" class="floating-nav-widget">
+    <div id="floating-nav-menu" class="floating-nav-menu">
+      <button type="button" class="floating-menu-item active" onclick="selectFloatingNav(this, 'quiz')">Career Quiz</button>
+      <button type="button" class="floating-menu-item" onclick="selectFloatingNav(this, 'paths')">Explore Paths</button>
+      <button type="button" class="floating-menu-item" onclick="selectFloatingNav(this, 'roadmap')">Skill Roadmap</button>
+    </div>
+
+    <button type="button" id="floating-compass-btn" class="floating-compass-btn" aria-label="Open Navigation">
+      <div class="compass-icon-box" style="pointer-events: none;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+      </div>
+    </button>
   </div>
 
   <script src="quiz-data.js"></script>

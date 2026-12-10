@@ -216,13 +216,14 @@ function calculateMatch() {
     .sort((a, b) => b.pct - a.pct || b.earned - a.earned);
 
   const topEntry = sorted[0];
-  const runnerUpEntry = sorted[1] || sorted[0];
+  const hasRunnerUp = selectedHobbies.size > 1;
+  const runnerUpEntry = hasRunnerUp ? sorted[1] : null;
 
   return {
     primary: careerProfiles[topEntry.key],
-    runnerUp: careerProfiles[runnerUpEntry.key],
+    runnerUp: runnerUpEntry ? careerProfiles[runnerUpEntry.key] : null,
     matchScore: topEntry.pct,
-    runnerUpScore: runnerUpEntry.pct
+    runnerUpScore: runnerUpEntry ? runnerUpEntry.pct : null
   };
 }
 
@@ -389,10 +390,17 @@ function renderCurrentSlide() {
           </div>
         </div>
 
-        <div class="result-footer-row">
-          <span>Runner-up path: <strong>${result.runnerUp.title} (${result.runnerUpScore}%)</strong></span>
-          <button type="button" class="retake-link" onclick="resetQuiz()">Retake with different hobbies</button>
+        <div class="result-footer">
+          <span style="color: var(--slate-600);">
+            Runner-up path: <strong style="color: var(--slate-950);">${
+              result.runnerUp
+                ? `${result.runnerUp.title} (${result.runnerUpScore}%)`
+                : 'None'
+            }</strong>
+          </span>
+          <button type="button" class="retake-link" onclick="resetQuiz()">↻ Retake with different hobbies</button>
         </div>
+
       </div>
     `;
   }
@@ -418,3 +426,143 @@ document.addEventListener('keydown', (e) => {
 });
 
 resetQuiz();
+
+function initFloatingNav() {
+  const menu = document.getElementById('floating-nav-menu');
+  const widget = document.getElementById('floating-nav-widget');
+  const btn = document.getElementById('floating-compass-btn');
+  if (!widget || !btn) return;
+
+  function positionMenu() {
+    if (!menu) return;
+    const rect = btn.getBoundingClientRect();
+    const menuHeight = 165; // Approximate height of the 3-item menu + gap
+    const menuWidth = 185;  // Approximate width of the menu
+
+    // Flip below the button if there isn't enough room above
+    if (rect.top < menuHeight) {
+      menu.classList.add('flip-down');
+    } else {
+      menu.classList.remove('flip-down');
+    }
+
+    // Align right edge if there isn't enough room on the right
+    if (window.innerWidth - rect.left < menuWidth) {
+      menu.classList.add('align-right');
+    } else {
+      menu.classList.remove('align-right');
+    }
+  }
+
+  let idleTimer = null;
+  let isDragging = false;
+  let hasMoved = false;
+  let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+  let lastTapTime = 0;
+
+  function hideWidget() {
+    widget.classList.remove('menu-open');
+    widget.classList.add('is-hidden');
+    clearTimeout(idleTimer);
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(hideWidget, 3000);
+  }
+
+  function showWidget(x, y) {
+    widget.classList.remove('is-hidden');
+    if (typeof x === 'number' && typeof y === 'number') {
+      const maxX = window.innerWidth - 60;
+      const maxY = window.innerHeight - 60;
+      widget.style.bottom = 'auto';
+      widget.style.left = `${Math.max(12, Math.min(maxX, x - 25))}px`;
+      widget.style.top = `${Math.max(12, Math.min(maxY, y - 25))}px`;
+    }
+    resetIdleTimer();
+  }
+
+  // Dragging
+  btn.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    hasMoved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = widget.getBoundingClientRect();
+    initialLeft = rect.left;
+    initialTop = rect.top;
+    widget.style.bottom = 'auto';
+    widget.style.left = `${initialLeft}px`;
+    widget.style.top = `${initialTop}px`;
+    clearTimeout(idleTimer);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) hasMoved = true;
+
+    const maxX = window.innerWidth - 54;
+    const maxY = window.innerHeight - 54;
+    widget.style.left = `${Math.max(4, Math.min(maxX, initialLeft + dx))}px`;
+    widget.style.top = `${Math.max(4, Math.min(maxY, initialTop + dy))}px`;
+    if (widget.classList.contains('menu-open')) {
+      positionMenu();
+    }
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+    resetIdleTimer();
+  });
+
+  // Toggle popup menu ONLY on clean click (never conflicts with outside tap)
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (hasMoved) {
+      hasMoved = false;
+      return;
+    }
+    positionMenu();
+    widget.classList.toggle('menu-open');
+    resetIdleTimer();
+  });
+
+  // Outside click & double-click summon
+  document.addEventListener('click', (e) => {
+    if (e.composedPath().includes(widget)) {
+      resetIdleTimer();
+      return;
+    }
+
+    const now = Date.now();
+    const diff = now - lastTapTime;
+    lastTapTime = now;
+
+    if (diff > 50 && diff < 350) {
+      showWidget(e.clientX, e.clientY);
+      lastTapTime = 0;
+      return;
+    }
+
+    if (!widget.classList.contains('is-hidden')) {
+      hideWidget();
+    }
+  });
+
+  resetIdleTimer();
+}
+
+function selectFloatingNav(btnEl, section) {
+  document.querySelectorAll('.floating-menu-item').forEach(el => el.classList.remove('active'));
+  btnEl.classList.add('active');
+  const widget = document.getElementById('floating-nav-widget');
+  if (widget) {
+    widget.classList.remove('menu-open');
+    widget.classList.add('is-hidden');
+  }
+}
+
+initFloatingNav();
