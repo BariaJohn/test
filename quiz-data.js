@@ -1,72 +1,83 @@
+// CareerFinder — Unified Content & Scoring Database (quiz-data.js)
+// Every point value stored here is added/subtracted directly in app.js with zero conversion.
+
+const likertLabels = [
+  { score: 1, label: 'Hate it', points: -2 },
+  { score: 2, label: 'Dislike it', points: -1 },
+  { score: 3, label: 'Neutral', points: 0 },
+  { score: 4, label: 'Like it', points: 1 },
+  { score: 5, label: 'Love it', points: 2 }
+];
+
 const hobbyCatalog = [
   {
     id: 'teaching',
     icon: '🎓',
     name: 'Teaching & Tutoring',
-    desc: 'Explaining concepts, mentoring peers, or creating lessons',
+    desc: 'Explaining concepts, mentoring peers, or creating study guides',
     careerKey: 'teaching',
     actions: [
-      'Break down complex subjects into simple, step-by-step lessons for learners',
-      'Design interactive workshops, quizzes, or study guides for a classroom',
-      'Mentor students one-on-one to help them overcome learning roadblocks'
+      'Break down complex topics into simple, step-by-step lessons for beginners',
+      'Design interactive workshops, quizzes, or hands-on training exercises',
+      'Coach and mentor individuals to help them build confidence and master new skills'
     ],
     problems: [
       {
-        type: 'Classroom Scenario',
-        badge: 'Differentiated Instruction',
-        prompt: 'Half of your class finishes an assignment 20 minutes early while the other half is stuck on the basics. What is your best next move?',
+        type: 'Workplace Scenario',
+        badge: 'Classroom Management',
+        prompt: 'Half of your class finishes an exercise 15 minutes early while the other half is still struggling with the core concept. What is your best next move?',
         options: [
-          { text: 'Give advanced learners a peer-mentoring or enrichment challenge while running a focused mini-group for those stuck', points: 3 },
-          { text: 'Tell the fast students to sit quietly and wait until everyone catches up', points: 1 },
-          { text: 'Move immediately to the next chapter so the class stays on schedule', points: 0 },
-          { text: 'Assign extra repetitive worksheets to keep everyone busy', points: 1 }
+          { text: 'Give advanced learners a peer-mentoring or enrichment challenge while running a focused mini-group for those stuck', points: 4 },
+          { text: 'Assign extra practice worksheets to keep fast learners occupied while you assist the rest', points: 2 },
+          { text: 'Tell the fast students to sit quietly and wait until everyone catches up', points: -2 },
+          { text: 'Move immediately to the next chapter so the class stays on schedule', points: -4 }
         ]
       },
       {
         type: 'Applied Math Problem',
         badge: 'Assessment & Grading Weight',
-        prompt: 'A student scores 80% on Homework (worth 30% of final grade) and 90% on Quizzes (worth 30%). What minimum score do they need on the Final Exam (worth 40%) to reach an 88% overall average?',
+        prompt: 'A course grade is weighted 30% Midterm, 30% Projects, and 40% Final Exam. A student scored 80% on the Midterm and 90% on Projects. What minimum score do they need on the Final Exam to finish with an 88% overall grade?',
         options: [
-          { text: '92.5% on the Final Exam (24 + 27 + 37 = 88)', points: 3 },
-          { text: '90.0% on the Final Exam', points: 1 },
-          { text: '95.0% on the Final Exam', points: 0 },
-          { text: '88.0% on the Final Exam', points: 0 }
+          { text: '92.5% on the Final Exam (24 + 27 + 37 = 88)', points: 4 },
+          { text: '90.0% on the Final Exam', points: 2 },
+          { text: '88.0% on the Final Exam', points: -2 },
+          { text: '95.0% on the Final Exam', points: -4 }
         ]
       }
     ]
   },
   {
-    id: 'aviation',
+    id: 'pilot',
     icon: '✈️',
     name: 'Aviation & Flight Sims',
-    desc: 'Flight simulators, navigation, weather, or aircraft systems',
+    desc: 'Flight simulators, navigation, weather tracking, or aerospace',
     careerKey: 'pilot',
     actions: [
-      'Plan cross-country flight routes using wind charts, fuel burn, and airspace rules',
-      'Follow strict pre-flight checklists and instrument procedures under pressure',
-      'Monitor radar, weather shifts, and radio communications in real time'
+      'Monitor instrument panels, weather radar, and navigation charts with precision',
+      'Follow strict pre-flight checklists and safety protocols under tight schedules',
+      'Make calm, decisive navigation adjustments when sudden weather changes occur'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Fuel & Groundspeed Calculation',
-        prompt: 'Your aircraft cruises at 150 knots true airspeed into a 30-knot direct headwind on a 360-nautical-mile leg. If your engine burns 12 gallons/hour, how much fuel does this leg require?',
+        type: 'Flight Scenario',
+        badge: 'In-Flight Weather Diversion',
+        prompt: 'Approaching your destination airport, sudden crosswinds exceed aircraft landing limits and visibility drops below minimums. What is your immediate decision?',
         options: [
-          { text: '36 gallons (120 kt groundspeed = 3.0 hours × 12 gal/hr)', points: 3 },
-          { text: '28.8 gallons (ignoring the headwind)', points: 0 },
-          { text: '24 gallons (180 kt groundspeed = 2.0 hours)', points: 0 },
-          { text: '42 gallons including a 30-minute reserve', points: 2 }
+          { text: 'Execute a missed approach, climb to safe altitude, and divert to your pre-planned alternate airport with sufficient fuel reserves', points: 4 },
+          { text: 'Hold in a tight circle above the airport for 45 minutes hoping the storm clears without checking alternate fuel', points: 2 },
+          { text: 'Attempt a steep, high-speed landing anyway to avoid delaying passengers', points: -4 },
+          { text: 'Turn off autopilot and descend below minimum descent altitude to look for the runway', points: -2 }
         ]
       },
       {
-        type: 'Flight Operations Scenario',
-        badge: 'In-Flight Decision Making',
-        prompt: 'Approaching your destination airport, crosswinds suddenly exceed your aircraft’s maximum demonstrated limit and visibility drops. What is the safest protocol?',
+        type: 'Applied Math Problem',
+        badge: 'Fuel Burn & Flight Planning',
+        prompt: 'An aircraft cruises at 450 knots over a 1,350-nautical-mile route and burns 680 gallons of fuel per hour. Including a mandatory 45-minute reserve, how much total fuel is required?',
         options: [
-          { text: 'Execute a missed approach and divert to your pre-planned alternate airport with calmer winds', points: 3 },
-          { text: 'Attempt a steep, high-speed landing to beat the worsening weather', points: 0 },
-          { text: 'Circle directly above the runway for 45 minutes until fuel gets low', points: 0 },
-          { text: 'Turn off the autopilot and land without notifying Air Traffic Control', points: 0 }
+          { text: '2,550 gallons (3.0 hrs flight = 2,040 gal + 0.75 hr reserve = 510 gal)', points: 4 },
+          { text: '2,040 gallons total', points: 2 },
+          { text: '2,380 gallons total', points: -2 },
+          { text: '1,850 gallons total', points: -4 }
         ]
       }
     ]
@@ -75,34 +86,34 @@ const hobbyCatalog = [
     id: 'aviation_it',
     icon: '📡',
     name: 'Avionics & Aviation Tech',
-    desc: 'Radar systems, telemetry, flight electronics, or aerospace networks',
+    desc: 'Aircraft electronics, radar networks, or airport IT systems',
     careerKey: 'aviation_it',
     actions: [
-      'Maintain mission-critical flight telemetry, radar feeds, and cockpit avionics networks',
-      'Troubleshoot real-time satellite communications between aircraft and ground control',
-      'Audit cybersecurity and redundancy for airport dispatch and navigation systems'
+      'Troubleshoot mission-critical communication, radar, or cockpit telemetry systems',
+      'Maintain high-availability airport network servers and air-traffic data links',
+      'Test and calibrate electronic navigation sensors to meet strict aviation compliance'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Telemetry Bandwidth & Redundancy',
-        prompt: 'An aircraft telemetry link transmits 480 KB of sensor data every 4 seconds over dual redundant channels. How many megabytes (MB, using 1 MB = 1,000 KB) are transmitted per channel over a 10-minute flight phase?',
+        type: 'System Incident Scenario',
+        badge: 'Airport Gate Telemetry Outage',
+        prompt: 'A terminal switch fails, cutting live flight-plan sync to 12 departure gates 20 minutes before morning pushback. What is your priority sequence?',
         options: [
-          { text: '72 MB per channel (120 KB/sec × 600 seconds = 72,000 KB)', points: 3 },
-          { text: '48 MB per channel', points: 0 },
-          { text: '144 MB per channel', points: 1 },
-          { text: '12 MB per channel', points: 0 }
+          { text: 'Fail over traffic to the redundant backup VLAN immediately, verify gate sync, then diagnose the faulty primary switch', points: 4 },
+          { text: 'Switch gates to manual paper manifests while scheduling a vendor repair for tomorrow', points: 2 },
+          { text: 'Reboot the entire airport core router during peak departure hours', points: -4 },
+          { text: 'Wait to see if the connection restores itself after flights depart', points: -2 }
         ]
       },
       {
-        type: 'Systems Incident Scenario',
-        badge: 'Airport Dispatch Outage',
-        prompt: 'Primary flight-plan synchronization between Airport Operations and Air Traffic Control stops updating 15 minutes before peak departures. What do you do first?',
+        type: 'Applied Math Problem',
+        badge: 'Telemetry Bandwidth & Redundancy',
+        prompt: 'Each aircraft sends 2.5 Mbps of real-time engine telemetry. An airport ground station handles 24 simultaneous aircraft and must keep 40% bandwidth headroom free. What is the minimum link capacity needed?',
         options: [
-          { text: 'Fail over immediately to the redundant backup link, verify data integrity, and alert dispatch', points: 3 },
-          { text: 'Reboot all airport servers simultaneously without notifying controllers', points: 0 },
-          { text: 'Wait 30 minutes to see if the network connection restores itself', points: 0 },
-          { text: 'Delete the flight queue cache and ask airlines to re-enter schedules manually', points: 1 }
+          { text: '100 Mbps (60 Mbps active load ÷ 0.60 = 100 Mbps)', points: 4 },
+          { text: '84 Mbps (60 Mbps + 40% of 60)', points: 2 },
+          { text: '60 Mbps exact capacity', points: -2 },
+          { text: '48 Mbps shared link', points: -4 }
         ]
       }
     ]
@@ -111,34 +122,34 @@ const hobbyCatalog = [
     id: 'it_support',
     icon: '🛠️',
     name: 'PC Building & Troubleshooting',
-    desc: 'Fixing devices, setting up Wi-Fi networks, or helping tech users',
+    desc: 'Fixing computers, setting up Wi-Fi networks, or helping tech users',
     careerKey: 'it_support',
     actions: [
-      'Diagnose hardware, OS, or network issues and get people back online fast',
-      'Configure routers, user accounts, security permissions, and office workstations',
-      'Explain technical fixes calmly to non-technical teammates or customers'
+      'Diagnose and fix hardware, OS, or network issues step-by-step until solved',
+      'Help non-technical teammates solve computer problems with patience and clarity',
+      'Configure secure routers, cloud backups, and device permissions for teams'
     ],
     problems: [
       {
-        type: 'Helpdesk Triage Scenario',
-        badge: 'Ticket Prioritization',
-        prompt: 'Three tickets arrive at 9:00 AM: (A) Entire accounting floor lost network access, (B) One manager wants a second monitor set up, (C) Printer toner is low on Floor 2. In what order do you resolve them?',
+        type: 'Helpdesk Scenario',
+        badge: 'Ticket Triage & Security',
+        prompt: 'At 9:00 AM you receive three tickets: (1) CEO cannot connect to projector, (2) 40 employees locked out of email after a password policy push, (3) suspicious phishing email reported by finance. What order do you handle them?',
         options: [
-          { text: 'A first (department-wide outage), then C (preventive), then B (individual hardware request)', points: 3 },
-          { text: 'B first because a manager requested it, then A, then C', points: 1 },
-          { text: 'C first because it takes the least time, then B, then A', points: 0 },
-          { text: 'Handle them strictly in the order their timestamps arrived', points: 1 }
+          { text: 'Isolate the phishing threat first, resolve the 40-user email lockout second, then assist the CEO projector setup', points: 4 },
+          { text: 'Fix the 40-user lockout first, check the phishing alert second, and assist the CEO third', points: 2 },
+          { text: 'Handle tickets strictly in the order they arrived regardless of impact', points: -2 },
+          { text: 'Spend an hour researching new projector models before answering any ticket', points: -4 }
         ]
       },
       {
         type: 'Applied Math Problem',
-        badge: 'SLA & Ticket Capacity',
-        prompt: 'Your 4-person IT Support team handles 160 tickets in an 8-hour shift. If automated password resets eliminate 25% of tickets, how many tickets per hour does each technician now handle on average?',
+        badge: 'SLA Resolution & Capacity',
+        prompt: 'An IT support desk averages 18 minutes per ticket. With 3 technicians working 7 productive hours each per day, how many total tickets can the team resolve within SLA daily?',
         options: [
-          { text: '3.75 tickets per hour per technician (120 remaining tickets ÷ 32 total hours)', points: 3 },
-          { text: '5.0 tickets per hour per technician', points: 0 },
-          { text: '4.0 tickets per hour per technician', points: 1 },
-          { text: '3.0 tickets per hour per technician', points: 0 }
+          { text: '70 tickets (21 total hours × 60 mins ÷ 18 mins/ticket)', points: 4 },
+          { text: '54 tickets per day', points: 2 },
+          { text: '63 tickets per day', points: -2 },
+          { text: '90 tickets per day', points: -4 }
         ]
       }
     ]
@@ -146,35 +157,35 @@ const hobbyCatalog = [
   {
     id: 'coding',
     icon: '💻',
-    name: 'Coding & App Development',
-    desc: 'Writing software, building websites, or automating workflows',
-    careerKey: 'software_eng',
+    name: 'Coding & AI Automation',
+    desc: 'Writing code, building apps, or experimenting with AI models',
+    careerKey: 'software_ai',
     actions: [
-      'Architect clean backend APIs, web applications, and automated workflows',
-      'Write unit tests and refactor codebases so systems scale reliably',
-      'Integrate AI models or cloud databases into user-facing products'
+      'Write clean code or AI scripts to automate repetitive tasks and workflows',
+      'Architect scalable APIs, databases, and intelligent software features',
+      'Debug tricky logic errors and optimize application speed'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'API Latency Optimization',
-        prompt: 'An endpoint takes 400ms per request across 50,000 daily calls. Adding a Redis cache cuts response time by 75% for 80% of calls. What is the new average response time?',
+        type: 'System Architecture Scenario',
+        badge: 'Production Latency Spike',
+        prompt: 'Your web app’s search feature slows from 150ms to 4 seconds after user signups triple. Database CPU is at 98%. What is your best engineering fix?',
         options: [
-          { text: '160 ms (80% at 100ms + 20% at 400ms)', points: 3 },
-          { text: '100 ms across all requests', points: 0 },
-          { text: '220 ms on average', points: 1 },
-          { text: '250 ms on average', points: 0 }
+          { text: 'Inspect slow queries, add proper database indexes, and cache frequent search results in Redis', points: 4 },
+          { text: 'Increase the database server size temporarily while profiling queries', points: 2 },
+          { text: 'Hide the loading spinner so users do not notice the 4-second delay', points: -4 },
+          { text: 'Rewrite the entire frontend in a new framework', points: -2 }
         ]
       },
       {
-        type: 'Engineering Scenario',
-        badge: 'Production Bug Triage',
-        prompt: 'A new deployment causes checkout errors for 10% of users on mobile browsers. What is the safest immediate engineering action?',
+        type: 'Applied Math Problem',
+        badge: 'API Latency Optimization',
+        prompt: 'An API endpoint takes 400ms per request. Adding a cache reduces response time by 75% (to 100ms) for 80% of requests, while 20% still take 400ms. What is the new average response time?',
         options: [
-          { text: 'Roll back to the last stable release immediately, then reproduce and patch in staging', points: 3 },
-          { text: 'Edit live production code directly while users are checking out', points: 0 },
-          { text: 'Leave it running until the next scheduled sprint next week', points: 0 },
-          { text: 'Disable checkout for all desktop and mobile users', points: 1 }
+          { text: '160 ms (0.80 × 100ms + 0.20 × 400ms)', points: 4 },
+          { text: '250 ms average', points: 2 },
+          { text: '100 ms across all requests', points: -2 },
+          { text: '320 ms average', points: -4 }
         ]
       }
     ]
@@ -182,71 +193,71 @@ const hobbyCatalog = [
   {
     id: 'design',
     icon: '🎨',
-    name: 'Visual Art & UI/UX Design',
-    desc: 'Sketching, digital illustration, branding, or interface layouts',
+    name: 'Visual Art & UI Design',
+    desc: 'Drawing, digital design, branding, or improving app layouts',
     careerKey: 'design',
     actions: [
-      'Redesign confusing apps or websites into clean, intuitive user experiences',
-      'Build reusable design systems, typography scales, and accessible color palettes',
-      'Run user feedback sessions to test wireframes before engineering builds them'
+      'Redesign confusing apps or websites so anyone can navigate them effortlessly',
+      'Craft cohesive color palettes, typography systems, and visual prototypes',
+      'Observe how real users interact with products to eliminate friction'
     ],
     problems: [
       {
         type: 'Product UX Scenario',
         badge: 'Onboarding Drop-Off',
-        prompt: 'Analytics show 65% of new users quit during signup because a single screen asks for 9 fields. What is your best UX solution?',
+        prompt: 'Analytics show 65% of new users quit your app’s signup screen because it asks for 9 fields at once. What is your best UX solution?',
         options: [
-          { text: 'Break signup into a 2-step progressive flow asking only 3 core fields upfront', points: 3 },
-          { text: 'Shrink the font size so all 9 fields fit above the fold', points: 0 },
-          { text: 'Add a mandatory 60-second tutorial video before the form', points: 1 },
-          { text: 'Change the submit button color to bright neon green', points: 1 }
+          { text: 'Redesign signup into a 2-step progressive flow asking only 3 essential fields first', points: 4 },
+          { text: 'Group the 9 fields into visual cards with clearer labels', points: 2 },
+          { text: 'Shrink the font size so all 9 fields fit on one screen without scrolling', points: -2 },
+          { text: 'Add a mandatory 60-second video explaining why all 9 fields are needed', points: -4 }
         ]
       },
       {
         type: 'Applied Math Problem',
         badge: 'A/B Conversion Lift',
-        prompt: 'A landing page gets 40,000 visitors/month. Version A converts at 2.5%, while your redesigned Version B converts at 3.25%. How many extra signups per month does Version B produce?',
+        prompt: 'A landing page gets 40,000 monthly visitors. Design A converts at 2.5%, while Design B converts at 3.2%. How many extra signups per month does Design B produce?',
         options: [
-          { text: '300 extra signups per month (1,300 vs 1,000)', points: 3 },
-          { text: '150 extra signups per month', points: 0 },
-          { text: '750 extra signups per month', points: 0 },
-          { text: '30 extra signups per month', points: 0 }
+          { text: '280 extra signups (1,280 vs 1,000)', points: 4 },
+          { text: '700 extra signups', points: 2 },
+          { text: '140 extra signups', points: -2 },
+          { text: '320 extra signups', points: -4 }
         ]
       }
     ]
   },
   {
-    id: 'data',
-    icon: '📊',
-    name: 'Puzzles, Math & Analytics',
-    desc: 'Spreadsheets, statistics, forecasting, or logic puzzles',
-    careerKey: 'data',
+    id: 'sports',
+    icon: '🏃',
+    name: 'Sports, Fitness & Athletics',
+    desc: 'Training, coaching, anatomy, injury recovery, or movement',
+    careerKey: 'sports_health',
     actions: [
-      'Query large datasets to uncover hidden trends, anomalies, and forecasts',
-      'Build clean executive dashboards that turn raw numbers into clear decisions',
-      'Design controlled experiments to measure whether a change truly worked'
+      'Design structured workout, mobility, or injury-recovery programs for people',
+      'Analyze body mechanics, stamina, and nutrition to boost physical performance',
+      'Motivate athletes or clients through step-by-step physical milestones'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Revenue & Conversion Modeling',
-        prompt: 'An e-commerce store receives 20,000 monthly visitors at a 2.5% conversion rate and $80 average order value. Lifting conversion to 3.0% adds how much monthly revenue?',
+        type: 'Rehabilitation Scenario',
+        badge: 'Return-to-Play Assessment',
+        prompt: 'A runner recovering from a mild ankle sprain feels zero pain while walking, and asks to run a full 10K race tomorrow. What is your recommendation?',
         options: [
-          { text: '$8,000 extra per month (100 additional orders × $80)', points: 3 },
-          { text: '$4,000 extra per month', points: 1 },
-          { text: '$12,000 extra per month', points: 0 },
-          { text: '$40,000 total revenue', points: 0 }
+          { text: 'Run progressive single-leg balance and hop tests first, then build up via short pain-free jog intervals before racing', points: 4 },
+          { text: 'Allow a light 3K jog today and decide tomorrow morning based on swelling', points: 2 },
+          { text: 'Approve the 10K race as long as they wrap the ankle tightly with tape', points: -4 },
+          { text: 'Tell them to avoid all walking for another 6 weeks', points: -2 }
         ]
       },
       {
-        type: 'Data Integrity Scenario',
-        badge: 'Anomalous Spike Investigation',
-        prompt: 'Your dashboard suddenly shows a 300% spike in website signups overnight, but zero new purchases. What should you check first?',
+        type: 'Applied Math Problem',
+        badge: 'Target Heart Rate Zone',
+        prompt: 'Using the Karvonen formula: Target HR = [(Max HR − Resting HR) × Intensity %] + Resting HR. For an athlete with Max HR 190 bpm and Resting HR 60 bpm, what is their 70% aerobic training heart rate?',
         options: [
-          { text: 'Filter traffic by IP/user-agent to check for bot spam or a broken tracking pixel', points: 3 },
-          { text: 'Report a record-breaking marketing success to executives immediately', points: 0 },
-          { text: 'Delete all signups from the past 24 hours without inspecting them', points: 0 },
-          { text: 'Average the spike across the whole year so the chart looks smooth', points: 1 }
+          { text: '151 bpm ([(190 − 60) × 0.70] + 60 = 91 + 60)', points: 4 },
+          { text: '133 bpm (70% of 190)', points: 2 },
+          { text: '165 bpm', points: -2 },
+          { text: '120 bpm', points: -4 }
         ]
       }
     ]
@@ -254,35 +265,35 @@ const hobbyCatalog = [
   {
     id: 'healthcare',
     icon: '🩺',
-    name: 'First Aid, Care & Biology',
-    desc: 'Helping people recover, anatomy, wellness, or lab science',
+    name: 'Caregiving & Health Science',
+    desc: 'Helping others, biology, first aid, or clinical wellness',
     careerKey: 'healthcare',
     actions: [
-      'Assess patient symptoms calmly and coordinate compassionate care plans',
-      'Educate patients and families on preventive health, recovery, and medication safety',
-      'Work alongside doctors and specialists in fast-paced clinical environments'
+      'Care for patients calmly and empathetically during stressful health situations',
+      'Track vital signs, symptoms, and treatment plans with high accuracy',
+      'Educate families and communities on preventive health and daily wellness'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Clinical Dosage Calculation',
-        prompt: 'A protocol requires 15 mg of medication per kg of body weight, divided into 3 equal doses per day. For a 60 kg patient, how many milligrams are given in EACH single dose?',
+        type: 'Clinical Triage Scenario',
+        badge: 'Patient Priority Assessment',
+        prompt: 'In an outpatient clinic, three patients arrive simultaneously: (1) mild skin rash for 3 days, (2) sudden chest tightness and shortness of breath, (3) routine prescription refill. Who is evaluated first?',
         options: [
-          { text: '300 mg per single dose (900 mg daily total ÷ 3 doses)', points: 3 },
-          { text: '900 mg per single dose', points: 0 },
-          { text: '450 mg per single dose', points: 1 },
-          { text: '150 mg per single dose', points: 0 }
+          { text: 'Patient 2 immediately—chest tightness and shortness of breath require urgent cardiopulmonary assessment', points: 4 },
+          { text: 'Check vital signs on all three equally before deciding', points: 2 },
+          { text: 'Patient 1 because their symptom has lasted 3 days', points: -2 },
+          { text: 'Patient 3 first because a refill only takes 2 minutes', points: -4 }
         ]
       },
       {
-        type: 'Clinical Triage Scenario',
-        badge: 'Patient Priority Assessment',
-        prompt: 'Two patients arrive at an outpatient clinic simultaneously: one has mild seasonal allergies, and another reports sudden chest tightness and dizziness. What is the immediate action?',
+        type: 'Applied Math Problem',
+        badge: 'Clinical Dosage Calculation',
+        prompt: 'A medication order prescribes 15 mg/kg per day divided into 3 equal doses for a patient weighing 60 kg. How many milligrams should the patient receive per single dose?',
         options: [
-          { text: 'Escalate the chest-tightness patient immediately for urgent vital signs and ECG evaluation', points: 3 },
-          { text: 'Ask both patients to take a number and wait in arrival order', points: 0 },
-          { text: 'Treat the allergy patient first because it takes only 2 minutes', points: 0 },
-          { text: 'Tell the dizzy patient to drive themselves home and rest', points: 0 }
+          { text: '300 mg per dose (900 mg daily ÷ 3 doses)', points: 4 },
+          { text: '900 mg per dose', points: 2 },
+          { text: '450 mg per dose', points: -2 },
+          { text: '150 mg per dose', points: -4 }
         ]
       }
     ]
@@ -291,142 +302,142 @@ const hobbyCatalog = [
     id: 'mechanics',
     icon: '⚙️',
     name: 'Mechanics, DIY & Robotics',
-    desc: 'Repairing engines, wiring circuits, 3D printing, or building',
+    desc: 'Building machines, repairing engines, 3D printing, or robotics',
     careerKey: 'engineering',
     actions: [
-      'Diagnose mechanical or electrical faults using schematics and precision tools',
-      'Build, calibrate, and test physical prototypes, drones, or automated machinery',
-      'Improve equipment reliability and safety through preventive maintenance'
+      'Assemble, repair, or upgrade mechanical devices, engines, or robotic parts',
+      'Read blueprints, CAD schematics, and tolerances to build physical prototypes',
+      'Diagnose mechanical wear or structural bottlenecks through hands-on testing'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Gear Ratio & Torque Output',
-        prompt: 'A motor spinning at 1,800 RPM drives a 15-tooth gear meshed with a 45-tooth output gear. What is the output shaft speed in RPM?',
+        type: 'Manufacturing Scenario',
+        badge: 'Assembly Line Tolerance Defect',
+        prompt: 'A batch of 500 precision aluminum brackets shows a 0.4mm alignment drift on the mounting holes. What is your first engineering step?',
         options: [
-          { text: '600 RPM (1,800 ÷ 3 reduction ratio)', points: 3 },
-          { text: '5,400 RPM', points: 0 },
-          { text: '900 RPM', points: 1 },
-          { text: '1,200 RPM', points: 0 }
+          { text: 'Halt the CNC run, inspect tool wear and fixture calibration, and verify the first corrected part with calipers before resuming', points: 4 },
+          { text: 'Adjust the machine offset blindly and keep running the remaining parts', points: 2 },
+          { text: 'Force bolts through the misaligned holes during final assembly', points: -4 },
+          { text: 'Ship the batch and wait to see if the client complains', points: -2 }
         ]
       },
       {
-        type: 'Maintenance Scenario',
-        badge: 'Equipment Vibration Fault',
-        prompt: 'During inspection, a high-speed turbine pump develops unusual vibration and rising bearing temperature. What is the proper engineering response?',
+        type: 'Applied Math Problem',
+        badge: 'Gear Ratio & Output RPM',
+        prompt: 'A motor spinning at 1,800 RPM drives a 15-tooth pinion gear meshed with a 60-tooth spur gear. What is the output speed of the larger gear?',
         options: [
-          { text: 'Initiate controlled shutdown, lock out power, and inspect bearing alignment before failure', points: 3 },
-          { text: 'Increase motor speed to push past the vibration resonance', points: 0 },
-          { text: 'Ignore it until the scheduled annual overhaul six months away', points: 0 },
-          { text: 'Turn off the temperature sensor alarm so operators are not distracted', points: 0 }
+          { text: '450 RPM (1,800 ÷ 4 reduction ratio)', points: 4 },
+          { text: '600 RPM', points: 2 },
+          { text: '7,200 RPM', points: -2 },
+          { text: '900 RPM', points: -4 }
         ]
       }
     ]
   },
   {
-    id: 'business',
-    icon: '📈',
-    name: 'Leading, Pitching & Finance',
-    desc: 'Organizing teams, budgeting, entrepreneurship, or strategy',
+    id: 'finance',
+    icon: '📊',
+    name: 'Finance, Strategy & Organizing',
+    desc: 'Budgeting, investing, leading projects, or business planning',
     careerKey: 'business',
     actions: [
-      'Advise organizations on how to streamline operations and hit strategic goals',
-      'Allocate budgets, compare ROI across projects, and lead cross-team launches',
-      'Negotiate partnerships and translate customer needs into product roadmaps'
+      'Analyze budgets, revenue models, and operational data to spot smart investments',
+      'Lead project timelines and coordinate teams to hit ambitious business milestones',
+      'Negotiate win-win agreements and streamline inefficient workflows'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Customer Acquisition Cost (CAC)',
-        prompt: 'With a $10,000 budget, Campaign A costs $6,000 and brings 300 customers. Campaign B costs $4,000 and brings 240 customers. Which has a lower cost per customer, and by how much?',
+        type: 'Business Strategy Scenario',
+        badge: 'Budget & ROI Trade-Off',
+        prompt: 'You have $10,000 to invest in growth. Campaign A costs $6,000 and brings 300 customers. Campaign B costs $4,000 and brings 240 customers. Which yields a lower Customer Acquisition Cost (CAC)?',
         options: [
-          { text: 'Campaign B is cheaper by $3.33 per customer ($16.67 vs $20.00)', points: 3 },
-          { text: 'Campaign A is cheaper by $4.00 per customer', points: 0 },
-          { text: 'Both have the exact same cost per customer', points: 0 },
-          { text: 'Campaign B is cheaper by $2,000 per customer', points: 0 }
+          { text: 'Campaign B is more efficient at $16.67 per customer vs $20.00 for Campaign A', points: 4 },
+          { text: 'Split $5,000 into both campaigns equally without calculating CAC', points: 2 },
+          { text: 'Campaign A is cheaper per customer at $20.00', points: -2 },
+          { text: 'Both campaigns have the exact same acquisition cost', points: -4 }
         ]
       },
       {
-        type: 'Leadership Scenario',
-        badge: 'Scope vs. Deadline Trade-Off',
-        prompt: 'Two weeks before a major client launch, engineering warns that 2 of the 8 promised features need an extra week. How do you handle it?',
+        type: 'Applied Math Problem',
+        badge: 'Break-Even Unit Analysis',
+        prompt: 'A product sells for $50 per unit with $30 in variable manufacturing cost per unit. If monthly fixed overhead is $24,000, how many units must be sold each month to break even?',
         options: [
-          { text: 'Ship the 6 core features on time with high quality and schedule a fast-follow release for the remaining 2', points: 3 },
-          { text: 'Hide the delay from the client until launch morning', points: 0 },
-          { text: 'Force untested code into production to check all 8 boxes', points: 0 },
-          { text: 'Cancel the entire launch indefinitely', points: 0 }
+          { text: '1,200 units ($24,000 ÷ $20 contribution margin per unit)', points: 4 },
+          { text: '800 units', points: 2 },
+          { text: '480 units', points: -2 },
+          { text: '2,400 units', points: -4 }
         ]
       }
     ]
   },
   {
-    id: 'writing_law',
+    id: 'writing',
     icon: '⚖️',
-    name: 'Writing, Debate & Research',
-    desc: 'Persuasive writing, policy analysis, journalism, or law',
-    careerKey: 'policy_comms',
+    name: 'Writing, Debate & Law',
+    desc: 'Public speaking, persuasive writing, ethics, or policy research',
+    careerKey: 'law_policy',
     actions: [
-      'Research regulations, contracts, or public policy to craft airtight arguments',
-      'Turn complex subjects into clear articles, briefings, or educational media',
-      'Mediate disputes and advocate clearly for clients or public initiatives'
+      'Construct clear, evidence-backed arguments in writing or live discussions',
+      'Review contracts, rules, or public policies to spot hidden risks and loopholes',
+      'Advocate for fair solutions and mediate complex disagreements'
     ],
     problems: [
       {
-        type: 'Compliance Scenario',
-        badge: 'Contract & Privacy Review',
-        prompt: 'A vendor contract states they can share your users’ anonymized activity logs with third-party advertisers unless opted out. What should you advise before signing?',
+        type: 'Compliance & Contract Scenario',
+        badge: 'Vendor Agreement Review',
+        prompt: 'Before signing a software vendor contract, you notice a clause allowing the vendor to share anonymized client data with third parties without prior notice. What do you do?',
         options: [
-          { text: 'Strike that clause and require explicit opt-in consent plus strict data-usage limits', points: 3 },
-          { text: 'Sign immediately because anonymized data never carries risk', points: 0 },
-          { text: 'Keep the clause hidden from your privacy policy', points: 0 },
-          { text: 'Ask the vendor verbally not to use it without changing the written text', points: 1 }
+          { text: 'Redline the clause to require explicit written consent and strict data-privacy safeguards before signing', points: 4 },
+          { text: 'Ask the sales rep verbally if they plan to use that clause, then sign as-is', points: 2 },
+          { text: 'Sign immediately so the project starts on time and fix the contract next year', points: -4 },
+          { text: 'Delete the entire confidentiality section without telling legal counsel', points: -2 }
         ]
       },
       {
-        type: 'Editorial Scenario',
-        badge: 'Fact-Checking Under Deadline',
-        prompt: 'One hour before publishing an investigative report, a key statistical claim lacks a primary source. What is the right editorial call?',
+        type: 'Applied Math Problem',
+        badge: 'Contract Penalty & Pro-Rata Calculation',
+        prompt: 'An annual service contract worth $36,000 is terminated early after 7 months. Under a pro-rata refund clause minus a 10% early-termination fee on the unused balance, what is the net refund?',
         options: [
-          { text: 'Hold or cut the unverified claim until confirmed by primary documentation', points: 3 },
-          { text: 'Publish it anyway and add a correction next week if someone notices', points: 0 },
-          { text: 'Cite an anonymous social media post as proof', points: 0 },
-          { text: 'Rewrite the number as a vague guess', points: 0 }
+          { text: '$13,500 ($15,000 unused balance − $1,500 fee)', points: 4 },
+          { text: '$15,000 full unused balance', points: 2 },
+          { text: '$21,000 refund', points: -2 },
+          { text: '$11,400 refund', points: -4 }
         ]
       }
     ]
   },
   {
-    id: 'environment',
-    icon: '🌿',
-    name: 'Nature, Sustainability & Outdoors',
-    desc: 'Ecology, renewable energy, agriculture, or conservation',
-    careerKey: 'environment',
+    id: 'nature',
+    icon: '🌱',
+    name: 'Nature, Gardening & Sustainability',
+    desc: 'Outdoor fieldwork, ecology, renewable energy, or agriculture',
+    careerKey: 'nature',
     actions: [
-      'Assess environmental impact and design sustainable resource or energy plans',
-      'Collect field samples, map ecosystems, and monitor climate or soil data',
-      'Help organizations reduce waste, carbon footprint, and water usage'
+      'Conduct outdoor field assessments of soil, water quality, or local ecosystems',
+      'Design sustainable agriculture, solar, or waste-reduction plans for communities',
+      'Translate environmental regulations into practical, eco-friendly operations'
     ],
     problems: [
       {
-        type: 'Applied Math Problem',
-        badge: 'Solar Array Output Sizing',
-        prompt: 'A facility needs 1,800 kWh per day. Each solar panel produces 1.5 kWh per day on average. How many panels are needed to offset 100% of daily usage?',
+        type: 'Environmental Field Scenario',
+        badge: 'Watershed Runoff Mitigation',
+        prompt: 'A hillside construction site sits 150 meters uphill from a protected freshwater stream, and heavy rain is forecast in 48 hours. What is your immediate environmental safeguard?',
         options: [
-          { text: '1,200 solar panels (1,800 kWh ÷ 1.5 kWh/panel)', points: 3 },
-          { text: '2,700 solar panels', points: 0 },
-          { text: '900 solar panels', points: 0 },
-          { text: '120 solar panels', points: 0 }
+          { text: 'Install silt fences, sediment retention basins, and temporary mulch/cover crops before rain hits', points: 4 },
+          { text: 'Wait until after the storm to test whether sediment entered the stream', points: -2 },
+          { text: 'Dig a direct drainage trench straight into the stream to clear site puddles faster', points: -4 },
+          { text: 'Cover only the parked vehicles with tarps', points: 2 }
         ]
       },
       {
-        type: 'Sustainability Scenario',
-        badge: 'Supply Chain Water Reduction',
-        prompt: 'A manufacturing plant wants to cut freshwater consumption by 30% without slowing production. Which proposal has the highest immediate impact?',
+        type: 'Applied Math Problem',
+        badge: 'Solar Energy Offset Calculation',
+        prompt: 'A facility uses 18,000 kWh of electricity per month. A rooftop solar array generates 450 kWh per day over a 30-day month. What percentage of the facility’s monthly electricity does solar offset?',
         options: [
-          { text: 'Install a closed-loop cooling water filtration system that recycles 85% of process water', points: 3 },
-          { text: 'Put reminder stickers above breakroom sinks', points: 1 },
-          { text: 'Shut down production one day every week', points: 0 },
-          { text: 'Switch from tap water to bottled water', points: 0 }
+          { text: '75% offset (13,500 kWh solar ÷ 18,000 kWh total usage)', points: 4 },
+          { text: '60% offset', points: 2 },
+          { text: '85% offset', points: -2 },
+          { text: '45% offset', points: -4 }
         ]
       }
     ]
@@ -436,142 +447,134 @@ const hobbyCatalog = [
 const careerProfiles = {
   teaching: {
     title: 'Educator & Instructional Specialist',
-    tagline: 'Empowering learners through structured curriculum, mentorship, and engaging instruction.',
-    variations: ['K–12 / University Teacher', 'Corporate L&D Trainer', 'Instructional Designer', 'EdTech Curriculum Lead'],
-    skills: ['Curriculum Design', 'Classroom Facilitation', 'Assessment & Feedback', 'EdTech Tools'],
+    tagline: 'Empowering learners through structured curriculum design, live teaching, and mentorship.',
+    variations: ['K–12 / University Educator', 'Corporate L&D Trainer', 'Instructional Designer', 'EdTech Curriculum Lead'],
+    skills: ['Curriculum Architecture', 'Active Facilitation', 'Assessment & Rubrics'],
     howToAchieve: [
-      'Earn a Bachelor’s degree in Education or your target subject area (e.g., STEM, English, or History).',
-      'Complete supervised student-teaching practicum hours and pass your regional teaching licensure exam (such as Praxis or LET).',
-      'Build a portfolio of lesson plans or volunteer as a tutor/workshop instructor to land your first classroom or corporate training role.'
+      'Earn a Bachelor’s degree in Education or your subject specialty, or complete a state/national teaching credential program.',
+      'Build hands-on teaching hours through student-teaching placements, tutoring, or creating structured training workshops.',
+      'Assemble a teaching portfolio featuring lesson plans, student outcome metrics, and interactive learning modules.'
     ]
   },
   pilot: {
-    title: 'Commercial Airline & Flight Pilot',
-    tagline: 'Commanding aircraft safely across domestic and international routes through precision navigation.',
-    variations: ['Commercial Airline Pilot', 'Cargo / Charter Aviator', 'Certified Flight Instructor (CFI)', 'Drone / UAS Operations Lead'],
-    skills: ['Instrument Navigation (IFR)', 'Crew Resource Management', 'Meteorology & Flight Planning', 'Aviation Safety'],
+    title: 'Commercial & Airline Pilot',
+    tagline: 'Commanding aircraft safely across regional and international routes using precision navigation.',
+    variations: ['Commercial Airline First Officer', 'Corporate / Charter Pilot', 'Cargo Aviation Captain', 'Certified Flight Instructor (CFI)'],
+    skills: ['Instrument Flight Rules (IFR)', 'Crew Resource Management', 'Aviation Meteorology'],
     howToAchieve: [
-      'Pass an Aviation Medical Exam (Class 1 or 2) and enroll in an accredited flight school to earn your Private Pilot License (PPL).',
-      'Add your Instrument Rating (IR), Commercial Pilot License (CPL), and Multi-Engine Rating while building flight hours.',
-      'Work as a Certified Flight Instructor (CFI) or regional charter pilot until reaching Airline Transport Pilot (ATP) hour minimums.'
+      'Obtain a First-Class Aviation Medical Certificate and earn your Private Pilot License (PPL) at an accredited flight school.',
+      'Complete Instrument Rating (IR), Commercial Pilot License (CPL), and Multi-Engine ratings while building flight hours as a CFI.',
+      'Reach the required flight-hour threshold (e.g., 1,500 hours for ATP) and complete airline type-rating simulator training.'
     ]
   },
   aviation_it: {
-    title: 'Aviation IT & Avionics Systems Specialist',
-    tagline: 'Engineering and securing mission-critical flight networks, radar telemetry, and cockpit electronics.',
-    variations: ['Avionics Systems Engineer', 'Air Traffic Systems Technician', 'Airline Flight-Ops IT Engineer', 'Aerospace Cybersecurity Analyst'],
-    skills: ['Avionics & Radar Telemetry', 'ARINC / Aircraft Networks', 'Linux & Real-Time Systems', 'Aviation Safety Compliance'],
+    title: 'Aviation IT & Avionics Systems Engineer',
+    tagline: 'Maintaining mission-critical aircraft electronics, radar networks, and airport flight operations IT.',
+    variations: ['Avionics Systems Technician', 'Air Traffic Network Engineer', 'Airport Operations IT Specialist', 'Aerospace Telemetry Engineer'],
+    skills: ['Avionics & Radar Protocols', 'High-Availability Networking', 'FAA / Aviation Compliance'],
     howToAchieve: [
-      'Earn a degree or diploma in Aviation Electronics (Avionics), Computer Engineering, or Information Technology.',
-      'Obtain key credentials such as CompTIA Network+/Security+ and an Avionics Technician or FCC GROL license.',
-      'Apply for entry-level airport IT operations, airline ground-systems support, or MRO avionics maintenance roles.'
+      'Study Electronics, Aviation Maintenance Technology, or Network Engineering, and earn foundational IT certs (CompTIA Network+ / CCNA).',
+      'Obtain specialized aviation credentials such as an FCC GROL license, NCATT Aircraft Electronics Technician (AET), or FAA A&P.',
+      'Gain entry experience supporting airport terminal networks, flight-sim hardware, or airline maintenance operations.'
     ]
   },
   it_support: {
-    title: 'IT Support & Systems Administrator',
-    tagline: 'Keeping organizations running smoothly by solving hardware, network, and cloud infrastructure issues.',
-    variations: ['IT Support Specialist (Tier 1–3)', 'Network & Cloud Administrator', 'Enterprise Helpdesk Lead', 'IT Security Operations Tech'],
-    skills: ['Windows / Linux / macOS Admin', 'TCP/IP & Wi-Fi Networking', 'Active Directory & Cloud IAM', 'Root-Cause Troubleshooting'],
+    title: 'IT Support & Infrastructure Specialist',
+    tagline: 'Keeping organizations running smoothly by solving hardware, network, and cloud system challenges.',
+    variations: ['Systems Administrator', 'IT Support Engineer (Tier 2/3)', 'Cloud & Network Technician', 'Cybersecurity Operations Analyst'],
+    skills: ['OS & Hardware Diagnostics', 'Active Directory & Cloud Admin', 'TCP/IP & Network Security'],
     howToAchieve: [
-      'Build a home lab practicing OS installation, basic networking, and user permissions, then pass CompTIA A+ and Network+.',
-      'Document hands-on troubleshooting projects and ticketing workflows to showcase clear customer communication.',
-      'Start in an entry-level IT Helpdesk or Desktop Support role and advance toward Systems or Cloud Administration.'
+      'Earn foundational industry certifications like CompTIA A+, Network+, and Microsoft/AWS Cloud Practitioner.',
+      'Build a home lab practicing Windows/Linux server administration, user permissions, and network troubleshooting.',
+      'Start in an IT Helpdesk role to master ticket triage, then specialize into Systems Administration or Cloud Infrastructure.'
     ]
   },
-  software_eng: {
-    title: 'Software & Automation Engineer',
-    tagline: 'Designing scalable web applications, backend APIs, and intelligent automation pipelines.',
-    variations: ['Full-Stack Web Developer', 'Backend & Cloud Engineer', 'AI / ML Integration Engineer', 'DevOps Automation Engineer'],
-    skills: ['JavaScript / Python', 'APIs & Databases', 'Git & Automated Testing', 'Cloud Deployment'],
+  software_ai: {
+    title: 'Software & AI Systems Engineer',
+    tagline: 'Designing scalable applications, intelligent automations, and production machine learning pipelines.',
+    variations: ['Full-Stack Software Engineer', 'AI / LLM Integration Engineer', 'Backend Systems Architect', 'DevOps Automation Engineer'],
+    skills: ['Python & JavaScript/TypeScript', 'APIs & Database Design', 'AI Models & Cloud Deployment'],
     howToAchieve: [
-      'Master one core programming stack (such as JavaScript/TypeScript or Python) along with SQL databases and Git.',
-      'Build and deploy 3 real-world, full-stack applications that solve practical automation or workflow problems.',
-      'Contribute to open-source projects or internships and practice technical problem-solving for junior developer roles.'
+      'Master core programming fundamentals in Python and JavaScript along with Git version control and SQL databases.',
+      'Build and deploy 3 real-world full-stack or AI-powered projects solving practical workflow bottlenecks.',
+      'Contribute to open-source repositories, practice system design interviews, and apply for junior developer or AI engineering roles.'
     ]
   },
   design: {
-    title: 'Product Designer (UX/UI)',
-    tagline: 'Shaping intuitive digital products through user research, wireframing, and visual design systems.',
-    variations: ['UI/UX Product Designer', 'Design Systems Architect', 'UX Researcher', 'Brand & Interactive Designer'],
-    skills: ['Figma & Prototyping', 'User Research & Usability Testing', 'Design Systems', 'Accessibility (WCAG)'],
+    title: 'Product & UX/UI Designer',
+    tagline: 'Transforming complex user needs into intuitive, accessible, and visually compelling digital products.',
+    variations: ['UX/UI Product Designer', 'Design Systems Architect', 'User Experience Researcher', 'Interaction & Brand Designer'],
+    skills: ['Figma & Design Systems', 'Usability Testing & Research', 'Wireframing & Prototyping'],
     howToAchieve: [
-      'Learn visual hierarchy, typography, accessibility, and interactive component workflows in Figma.',
-      'Redesign 3 real apps or websites from user interviews to clickable prototypes, documenting your problem-solving process.',
-      'Publish an online case-study portfolio and take on freelance or internship UX projects.'
+      'Master Figma component libraries, typography, color contrast accessibility, and responsive layout grids.',
+      'Conduct user interviews and usability tests to redesign 3 existing apps from rough wireframes to interactive prototypes.',
+      'Publish a clean case-study portfolio showing the user problem, research insights, and measurable UX improvements.'
     ]
   },
-  data: {
-    title: 'Data Analyst & Business Intelligence Specialist',
-    tagline: 'Turning raw datasets into clear forecasts, dashboards, and high-impact business decisions.',
-    variations: ['Data Analyst', 'Business Intelligence (BI) Developer', 'Financial & Risk Analyst', 'Operations Research Analyst'],
-    skills: ['SQL & Data Warehousing', 'Python / R Analytics', 'Tableau / Power BI', 'Statistical Modeling'],
+  sports_health: {
+    title: 'Sports Performance & Physical Therapist',
+    tagline: 'Optimizing human movement, athletic conditioning, and injury rehabilitation through exercise science.',
+    variations: ['Doctor of Physical Therapy (DPT)', 'Strength & Conditioning Coach', 'Sports Biomechanics Specialist', 'Athletic Trainer'],
+    skills: ['Kinesiology & Biomechanics', 'Rehabilitation Programming', 'Exercise Physiology'],
     howToAchieve: [
-      'Master advanced SQL queries, spreadsheet modeling, and a BI visualization tool like Power BI or Tableau.',
-      'Analyze 3 public datasets and publish interactive dashboards explaining concrete business recommendations.',
-      'Target junior Data Analyst, Operations Analyst, or Marketing Analytics roles across finance, tech, or healthcare.'
+      'Earn a Bachelor’s degree in Kinesiology, Exercise Science, or Biology with anatomy and physiology prerequisites.',
+      'Obtain a certification like CSCS (Certified Strength & Conditioning Specialist) or complete a Doctor of Physical Therapy (DPT) program.',
+      'Complete clinical rotations or strength-coaching internships working directly with athletes and rehabilitation patients.'
     ]
   },
   healthcare: {
-    title: 'Clinical Healthcare & Patient Care Specialist',
-    tagline: 'Delivering direct patient care, clinical diagnostics, and life-saving health education.',
-    variations: ['Registered Nurse (RN)', 'Physical / Occupational Therapist', 'Physician Assistant (PA)', 'Clinical Lab Technologist'],
-    skills: ['Patient Assessment & Triage', 'Clinical Safety & Pharmacology', 'Anatomy & Physiology', 'Empathetic Communication'],
+    title: 'Clinical Nurse & Healthcare Practitioner',
+    tagline: 'Delivering compassionate, evidence-based patient care, triage, and clinical health education.',
+    variations: ['Registered Nurse (RN)', 'Nurse Practitioner (NP)', 'Physician Assistant (PA)', 'Clinical Care Coordinator'],
+    skills: ['Patient Assessment & Triage', 'Pharmacology & Safety', 'Clinical Communication'],
     howToAchieve: [
-      'Complete prerequisite science coursework (Anatomy, Physiology, Biology) and enroll in an accredited nursing or allied health program.',
-      'Complete supervised hospital clinical rotations across emergency, surgical, or outpatient departments.',
-      'Pass your national licensing board exam (such as the NCLEX-RN) and apply for hospital residency or clinic roles.'
+      'Complete an accredited Associate (ADN) or Bachelor of Science in Nursing (BSN) or pre-health clinical degree.',
+      'Pass the national licensure examination (such as the NCLEX-RN) and obtain Basic/Advanced Life Support (BLS/ACLS) certs.',
+      'Gain acute-care experience in a hospital or outpatient clinic before specializing in critical care, pediatrics, or advanced practice.'
     ]
   },
   engineering: {
     title: 'Mechanical & Robotics Systems Engineer',
-    tagline: 'Designing, testing, and maintaining physical machinery, vehicles, and automated hardware.',
-    variations: ['Mechanical Design Engineer', 'Robotics & Mechatronics Tech', 'Aerospace Maintenance Engineer', 'Industrial Automation Specialist'],
-    skills: ['CAD & Mechanical Design', 'Thermodynamics & Mechanics', 'Diagnostics & Calibration', 'Preventive Maintenance'],
+    tagline: 'Designing, prototyping, and testing physical machines, automated hardware, and precision mechanisms.',
+    variations: ['Mechanical Design Engineer', 'Robotics & Mechatronics Engineer', 'Manufacturing Process Engineer', 'Aerospace Hardware Engineer'],
+    skills: ['3D CAD & SolidWorks', 'Thermodynamics & Mechanics', 'Prototyping & CNC/3D Printing'],
     howToAchieve: [
-      'Earn a degree or technical certification in Mechanical Engineering, Mechatronics, or Industrial Maintenance.',
-      'Gain hands-on experience in CAD modeling, electronics diagnostics, or workshop fabrication through labs or apprenticeships.',
-      'Pass fundamentals exams (such as the FE exam) or technician certifications to join manufacturing, energy, or robotics teams.'
+      'Earn a Bachelor’s degree in Mechanical, Mechatronics, or Industrial Engineering and master 3D CAD tools like SolidWorks.',
+      'Join robotics competitions, maker labs, or engineering internships to gain hands-on fabrication and testing experience.',
+      'Pass the Fundamentals of Engineering (FE) exam and build a hardware portfolio documenting prototypes from CAD to physical test.'
     ]
   },
   business: {
-    title: 'Product & Operations Strategist',
-    tagline: 'Aligning teams, budgets, and customer insights to launch and scale high-impact initiatives.',
-    variations: ['Technical Product Manager', 'Management Consultant', 'Operations & Supply Chain Lead', 'Venture & Growth Strategist'],
-    skills: ['Strategic Prioritization', 'Financial & ROI Modeling', 'Stakeholder Leadership', 'Agile Execution'],
+    title: 'Financial Strategist & Operations Manager',
+    tagline: 'Driving sustainable organizational growth through financial modeling, resource allocation, and leadership.',
+    variations: ['Financial Planning Analyst (FP&A)', 'Operations & Strategy Manager', 'Management Consultant', 'Product & Growth Strategist'],
+    skills: ['Financial Modeling & Excel', 'KPI & Unit Economics', 'Project & Team Leadership'],
     howToAchieve: [
-      'Build a foundation in business operations, financial metrics, and user discovery through coursework or project leadership.',
-      'Lead a cross-functional initiative—such as launching a campus organization, small business, or digital product—from idea to metrics.',
-      'Start as a Business Analyst, Associate Product Manager (APM), or Operations Coordinator.'
+      'Earn a degree in Finance, Economics, or Business Administration and master financial modeling and data analysis.',
+      'Gain experience managing budgets, optimizing team workflows, or leading student/community organizational operations.',
+      'Pursue industry credentials such as CFA, PMP, or CPA depending on whether you lean toward finance or operations.'
     ]
   },
-  policy_comms: {
-    title: 'Legal, Policy & Strategic Communications Specialist',
-    tagline: 'Crafting persuasive arguments, regulatory guidance, and clear narratives that shape decisions.',
-    variations: ['Corporate / Privacy Counsel', 'Public Policy Analyst', 'Technical & Investigative Writer', 'Public Affairs Strategist'],
-    skills: ['Legal & Regulatory Research', 'Persuasive Writing', 'Contract & Risk Analysis', 'Public Speaking'],
+  law_policy: {
+    title: 'Corporate Counsel & Public Policy Analyst',
+    tagline: 'Protecting organizations and communities through legal analysis, contract negotiation, and policy strategy.',
+    variations: ['Corporate / Tech Attorney', 'Regulatory Compliance Specialist', 'Public Policy Analyst', 'Contract & Ethics Advisor'],
+    skills: ['Legal Research & Writing', 'Contract Redlining & Risk', 'Regulatory Governance'],
     howToAchieve: [
-      'Earn a Bachelor’s degree in Political Science, Journalism, Economics, or Pre-Law, focusing on research and writing.',
-      'Build a writing portfolio of policy briefs, articles, or legal research memos through internships or publications.',
-      'Pursue law school (JD), a Master of Public Policy, or entry-level roles in compliance, journalism, or corporate communications.'
+      'Earn a Bachelor’s degree in Political Science, Economics, Philosophy, or Pre-Law with strong analytical writing samples.',
+      'For legal practice, complete Law School (JD) and pass the Bar Exam; for policy/compliance, pursue an MPP or compliance certification.',
+      'Intern at a law firm, corporate compliance department, or public policy think tank drafting briefs and regulatory reviews.'
     ]
   },
-  environment: {
-    title: 'Environmental & Sustainability Specialist',
-    tagline: 'Protecting ecosystems and helping organizations transition to clean energy and sustainable operations.',
-    variations: ['Environmental Scientist', 'Renewable Energy Analyst', 'Corporate Sustainability Lead', 'Conservation & GIS Specialist'],
-    skills: ['Environmental Impact Assessment', 'GIS Mapping & Field Sampling', 'Carbon & Energy Auditing', 'Regulatory Compliance'],
+  nature: {
+    title: 'Environmental & Sustainability Engineer',
+    tagline: 'Protecting ecosystems and designing renewable energy, water, and sustainable infrastructure solutions.',
+    variations: ['Environmental Field Engineer', 'Renewable Energy Analyst', 'Corporate Sustainability Lead', 'Hydrology & Conservation Specialist'],
+    skills: ['Environmental Impact Assessment', 'GIS & Field Sampling', 'Renewable & ESG Standards'],
     howToAchieve: [
-      'Earn a degree in Environmental Science, Ecology, Civil/Environmental Engineering, or Sustainability Management.',
-      'Gain practical field experience with GIS mapping, water/soil sampling, or campus energy audits.',
-      'Obtain sustainability credentials (such as LEED Green Associate) and join environmental consultancies or clean-energy firms.'
+      'Earn a degree in Environmental Science, Environmental Engineering, Ecology, or Renewable Energy Systems.',
+      'Build practical field skills in GIS mapping, soil/water sampling, or energy auditing through conservation internships.',
+      'Obtain credentials like LEED Green Associate or FE Environmental and help organizations cut emissions and waste.'
     ]
   }
 };
-
-const likertLabels = [
-  { score: 1, label: 'Hate it' },
-  { score: 2, label: 'Dislike it' },
-  { score: 3, label: 'Neutral' },
-  { score: 4, label: 'Like it' },
-  { score: 5, label: 'Love it' }
-];
