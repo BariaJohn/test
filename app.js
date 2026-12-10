@@ -1,40 +1,41 @@
-// CareerFinder — Presentation Deck & Unified Scoring Engine (app.js)
-
 let selectedHobbies = new Set();
 let slides = [];
 let currentSlideIndex = 0;
 let answers = {};
 
-// Fisher-Yates unbiased shuffle
-function shuffleArray(items) {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+function toggleMobileNav() {
+  const mobileNav = document.getElementById('mobile-nav');
+  if (mobileNav) {
+    mobileNav.classList.toggle('open');
   }
-  return arr;
 }
 
-function toggleMobileNav() {
-  document.getElementById('mobile-nav').classList.toggle('open');
+// Fisher-Yates shuffle helper (returns a new shuffled array without mutating quiz-data.js)
+function shuffleArray(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 function buildDeck() {
   const chosen = hobbyCatalog.filter(h => selectedHobbies.has(h.id));
   const deck = [];
 
-  // Step 1: Multi-select Hobbies
+  // Step 0: Multi-select Hobbies
   deck.push({
     id: 'hobbies-select',
     stepIndex: 0,
     type: 'hobbies'
   });
 
-  // Step 2: Randomized Action Likeliness cards
-  const actionCards = [];
+  // Step 1: Collect all Action Likeliness questions across selected hobbies, then shuffle them
+  const likertSlides = [];
   chosen.forEach((hobby) => {
     hobby.actions.forEach((actionText, aIdx) => {
-      actionCards.push({
+      likertSlides.push({
         id: `likert-${hobby.id}-${aIdx}`,
         stepIndex: 1,
         type: 'likert',
@@ -45,13 +46,13 @@ function buildDeck() {
       });
     });
   });
-  deck.push(...shuffleArray(actionCards));
+  deck.push(...shuffleArray(likertSlides));
 
-  // Step 3: Randomized Scenario & Math Problem cards with shuffled options
-  const problemCards = [];
+  // Step 2: Collect all Problem Solving cards across selected hobbies, shuffle their options, then shuffle card order
+  const problemSlides = [];
   chosen.forEach((hobby) => {
-    hobby.problems.forEach((prob, pIdx) => {
-      problemCards.push({
+    hobby.problems.forEach((probObj, pIdx) => {
+      problemSlides.push({
         id: `problem-${hobby.id}-${pIdx}`,
         stepIndex: 2,
         type: 'problem',
@@ -59,15 +60,15 @@ function buildDeck() {
         hobbyIcon: hobby.icon,
         careerKey: hobby.careerKey,
         problem: {
-          ...prob,
-          options: shuffleArray(prob.options)
+          ...probObj,
+          options: shuffleArray(probObj.options)
         }
       });
     });
   });
-  deck.push(...shuffleArray(problemCards));
+  deck.push(...shuffleArray(problemSlides));
 
-  // Step 4: Final Career Match card
+  // Step 3: Final Career Match & Achievement Path
   deck.push({
     id: 'final-results',
     stepIndex: 3,
@@ -95,13 +96,13 @@ function toggleHobby(hobbyId) {
   renderCurrentSlide();
 }
 
-function selectLikert(slideId, points) {
-  answers[slideId] = points;
+function selectLikert(slideId, score) {
+  answers[slideId] = score;
   renderCurrentSlide();
 }
 
-function selectProblemOption(slideId, optionIdx) {
-  answers[slideId] = optionIdx;
+function selectProblemOption(slideId, optIdx) {
+  answers[slideId] = optIdx;
   renderCurrentSlide();
 }
 
@@ -119,54 +120,34 @@ function prevSlide() {
   }
 }
 
-// Update Linear Progress Bar & Right-Side Vertical Timeline Stepper
 function updateStepper(activeStepIndex) {
   const totalSlides = slides.length;
   const pct = totalSlides > 1 ? Math.round((currentSlideIndex / (totalSlides - 1)) * 100) : 0;
 
-  const stepNames = [
-    'Step 1: Your Hobbies',
-    'Step 2: Action Likeliness',
-    'Step 3: Problem Solving',
-    'Step 4: Career Match'
-  ];
+  const badgeEl = document.getElementById('card-badge');
+  if (badgeEl) {
+    badgeEl.textContent = `Card ${currentSlideIndex + 1} of ${totalSlides}`;
+  }
+  document.getElementById('overall-percent').textContent = `${pct}%`;
+  document.getElementById('overall-bar-fill').style.width = `${pct}%`;
+  document.getElementById('timeline-fill').style.height = `${Math.min(100, (activeStepIndex / 3) * 100)}%`;
 
-  // Top Linear Progress Bar (above question card)
-  const linearStep = document.getElementById('linear-step-label');
-  const linearCount = document.getElementById('linear-card-count');
-  const linearFill = document.getElementById('linear-progress-fill');
-  if (linearStep) linearStep.textContent = stepNames[activeStepIndex] || '';
-  if (linearCount) linearCount.textContent = `Card ${currentSlideIndex + 1} of ${totalSlides} • ${pct}%`;
-  if (linearFill) linearFill.style.width = `${pct}%`;
+  document.querySelectorAll('#stepper-container .step-row').forEach((row) => {
+    const stepNum = Number(row.getAttribute('data-step'));
+    row.classList.remove('completed', 'active');
 
-  // Right Sidebar Timeline
-  const sidebarBadge = document.getElementById('sidebar-card-badge');
-  const stepperFill = document.getElementById('stepper-line-fill');
-  const stepperPct = document.getElementById('stepper-percent');
-  const stepperBar = document.getElementById('stepper-bar');
-
-  if (sidebarBadge) sidebarBadge.textContent = `Card ${currentSlideIndex + 1} of ${totalSlides}`;
-  if (stepperFill) stepperFill.style.height = `${Math.min(100, (activeStepIndex / 3) * 100)}%`;
-  if (stepperPct) stepperPct.textContent = `${pct}%`;
-  if (stepperBar) stepperBar.style.width = `${pct}%`;
-
-  document.querySelectorAll('#stepper-container [data-step]').forEach((el) => {
-    const stepNum = Number(el.getAttribute('data-step'));
-    el.classList.remove('is-completed', 'is-active');
     if (stepNum < activeStepIndex || (stepNum === 3 && activeStepIndex === 3)) {
-      el.classList.add('is-completed');
+      row.classList.add('completed');
     } else if (stepNum === activeStepIndex) {
-      el.classList.add('is-active');
+      row.classList.add('active');
     }
   });
 }
 
-// Direct Unified Scoring (Zero translation needed—uses exact points from quiz-data.js)
 function calculateMatch() {
   const scores = {};
   const minPossible = {};
   const maxPossible = {};
-  let answeredCount = 0;
 
   Object.keys(careerProfiles).forEach(key => {
     scores[key] = 0;
@@ -174,56 +155,68 @@ function calculateMatch() {
     maxPossible[key] = 0;
   });
 
-  // +3 base points for each selected hobby
-  selectedHobbies.forEach(id => {
-    const h = hobbyCatalog.find(item => item.id === id);
-    if (h) {
+  // Base interest points from chosen hobbies (+3)
+  selectedHobbies.forEach(hobbyId => {
+    const h = hobbyCatalog.find(item => item.id === hobbyId);
+    if (h && scores[h.careerKey] !== undefined) {
       scores[h.careerKey] += 3;
       minPossible[h.careerKey] += 3;
       maxPossible[h.careerKey] += 3;
     }
   });
 
-  // Add exact points directly from quiz-data.js
+  // Action Likeliness & Problem Solving with Balanced Min/Max Range
   slides.forEach(slide => {
-    if (slide.type === 'likert' && answers[slide.id] !== undefined) {
-      answeredCount++;
+    if (slide.type === 'likert') {
       minPossible[slide.careerKey] -= 2;
       maxPossible[slide.careerKey] += 2;
-      scores[slide.careerKey] += answers[slide.id];
+
+      if (answers[slide.id] !== undefined) {
+        const delta = answers[slide.id] - 3;
+        scores[slide.careerKey] += delta;
+      }
     }
 
-    if (slide.type === 'problem' && answers[slide.id] !== undefined) {
-      answeredCount++;
+    if (slide.type === 'problem') {
       minPossible[slide.careerKey] -= 4;
       maxPossible[slide.careerKey] += 4;
-      const chosenOpt = slide.problem.options[answers[slide.id]];
-      if (chosenOpt) {
-        scores[slide.careerKey] += chosenOpt.points;
+
+      if (answers[slide.id] !== undefined) {
+        const chosenOpt = slide.problem.options[answers[slide.id]];
+        if (chosenOpt) {
+          const problemDeltaMap = {
+            3: 4,
+            2: 1,
+            1: -2,
+            0: -4
+          };
+          const delta = problemDeltaMap[chosenOpt.points] !== undefined
+            ? problemDeltaMap[chosenOpt.points]
+            : -4;
+          scores[slide.careerKey] += delta;
+        }
       }
     }
   });
 
-  const ranked = Object.keys(careerProfiles)
-    .map(key => {
-      const span = maxPossible[key] - minPossible[key];
-      let pct = 0;
-      if (answeredCount > 0 && span > 0) {
-        pct = Math.round(((scores[key] - minPossible[key]) / span) * 100);
-      }
-      return {
-        key,
-        rawScore: scores[key],
-        pct: Math.min(100, Math.max(0, pct))
-      };
-    })
-    .sort((a, b) => {
-      if (b.pct !== a.pct) return b.pct - a.pct;
-      return b.rawScore - a.rawScore;
-    });
+  // Rank only the career tracks that were actually evaluated
+  const evaluatedKeys = Object.keys(maxPossible).filter(k => maxPossible[k] > 0);
+  const candidateKeys = evaluatedKeys.length > 0 ? evaluatedKeys : Object.keys(careerProfiles);
 
-  const topEntry = ranked[0];
-  const runnerUpEntry = ranked[1];
+  const sorted = candidateKeys
+    .map(key => {
+      const earned = scores[key];
+      const min = minPossible[key];
+      const max = maxPossible[key];
+      const span = max - min || 1;
+      const normalizedPct = Math.round(((earned - min) / span) * 100);
+      const clampedPct = Math.min(100, Math.max(0, normalizedPct));
+      return { key, earned, pct: clampedPct };
+    })
+    .sort((a, b) => b.pct - a.pct || b.earned - a.earned);
+
+  const topEntry = sorted[0];
+  const runnerUpEntry = sorted[1] || sorted[0];
 
   return {
     primary: careerProfiles[topEntry.key],
@@ -238,37 +231,34 @@ function renderCurrentSlide() {
   const stage = document.getElementById('card-stage');
   const prevBtn = document.getElementById('prev-btn');
   const nextBtn = document.getElementById('next-btn');
-  const nextLabel = document.getElementById('next-btn-label');
 
   updateStepper(slide.stepIndex);
   prevBtn.disabled = currentSlideIndex === 0;
 
-  // SLIDE 1: HOBBIES MULTI-SELECT
+  // 1. MULTI-SELECT HOBBIES CARD
   if (slide.type === 'hobbies') {
     nextBtn.disabled = selectedHobbies.size === 0;
-    nextLabel.textContent = selectedHobbies.size > 0
-      ? `Continue (${selectedHobbies.size} selected)`
-      : 'Select at least 1 hobby';
+    nextBtn.textContent = `Continue (${selectedHobbies.size} selected) →`;
 
     stage.innerHTML = `
-      <div class="presentation-card wide">
-        <div class="card-eyebrow">Step 1 • Personalize Your Assessment</div>
-        <h1 class="card-title">Which hobbies or activities do you genuinely enjoy?</h1>
-        <p class="card-subtitle">Select one or more interests. Your follow-up action ratings and problem-solving scenarios will adapt to your picks.</p>
+      <div class="presentation-card">
+        <div class="eyebrow">Step 1 • Select One or More Hobbies</div>
+        <h1 class="question-heading">Which activities or subjects do you genuinely enjoy?</h1>
+        <p class="question-sub">Pick all that apply. Your action-likeliness and real-life problem cards will adapt to your choices.</p>
 
         <div class="hobbies-grid">
           ${hobbyCatalog.map(h => {
             const active = selectedHobbies.has(h.id);
             return `
-              <button type="button" class="hobby-btn ${active ? 'is-selected' : ''}" onclick="toggleHobby('${h.id}')">
+              <button type="button" class="hobby-btn ${active ? 'selected' : ''}" onclick="toggleHobby('${h.id}')">
                 <div class="hobby-left">
-                  <span class="hobby-icon">${h.icon}</span>
+                  <div class="hobby-icon">${h.icon}</div>
                   <div>
-                    <p class="hobby-name">${h.name}</p>
-                    <p class="hobby-desc">${h.desc}</p>
+                    <div class="hobby-title">${h.name}</div>
+                    <div class="hobby-desc">${h.desc}</div>
                   </div>
                 </div>
-                <span class="check-box">${active ? '✓' : ''}</span>
+                <div class="check-circle">✓</div>
               </button>
             `;
           }).join('')}
@@ -277,61 +267,69 @@ function renderCurrentSlide() {
     `;
   }
 
-  // SLIDE 2: HORIZONTAL 1–5 RATING SCALE
+  // 2. HORIZONTAL 1–5 RATING SCALE CARD (1 = Hate it, 5 = Love it)
   else if (slide.type === 'likert') {
-    const selectedPoints = answers[slide.id];
-    nextBtn.disabled = selectedPoints === undefined;
-    nextLabel.textContent = 'Next';
+    const selectedVal = answers[slide.id];
+    nextBtn.disabled = selectedVal === undefined;
+    nextBtn.textContent = 'Next →';
+
+    const scaleItems = [
+      { score: 1, hint: 'Hate it' },
+      { score: 2, hint: '' },
+      { score: 3, hint: 'Neutral' },
+      { score: 4, hint: '' },
+      { score: 5, hint: 'Love it' }
+    ];
 
     stage.innerHTML = `
       <div class="presentation-card">
-        <div class="hobby-pill">
-          <span>${slide.hobbyIcon}</span>
-          <span>Based on: ${slide.hobbyName}</span>
-        </div>
-        <p class="likert-prompt-intro">Rate from 1 to 5 how much you would love doing this:</p>
-        <h2 class="card-title">${slide.prompt}</h2>
+        <div class="eyebrow">${slide.hobbyIcon} Based on: ${slide.hobbyName}</div>
+        <div class="likert-prompt-prefix">Rate from 1 to 5 how much you would enjoy doing this:</div>
+        <h2 class="question-heading">${slide.prompt}</h2>
+        <p class="question-sub">1 means you hate doing this action, and 5 means you love doing it.</p>
 
-        <div class="likert-row">
-          ${likertLabels.map(item => {
-            const isSelected = selectedPoints === item.points;
-            const edgeLabel = item.score === 1 ? 'Hate it' : item.score === 3 ? 'Neutral' : item.score === 5 ? 'Love it' : '';
-            return `
-              <button type="button" class="likert-num-btn ${isSelected ? 'is-selected' : ''}" onclick="selectLikert('${slide.id}', ${item.points})">
-                <span class="likert-digit">${item.score}</span>
-                ${edgeLabel ? `<span class="likert-subtext">${edgeLabel}</span>` : ''}
-              </button>
-            `;
-          }).join('')}
+        <div class="likert-scale-wrapper">
+          <div class="likert-anchors">
+            <span class="likert-anchor-tag">1 = Hate it</span>
+            <span class="likert-anchor-tag">5 = Love it</span>
+          </div>
+
+          <div class="likert-row">
+            ${scaleItems.map(item => {
+              const isSelected = selectedVal === item.score;
+              return `
+                <button type="button" class="likert-num-btn ${isSelected ? 'selected' : ''}" onclick="selectLikert('${slide.id}', ${item.score})">
+                  <span class="likert-digit">${item.score}</span>
+                  ${item.hint ? `<span class="likert-subtext">${item.hint}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
         </div>
       </div>
     `;
   }
 
-  // SLIDE 3: 2x2 GRID FOR SCENARIO & MATH PROBLEMS
+  // 3. REAL-LIFE SCENARIO OR MATH PROBLEM CARD (2x2 Grid Layout with Shuffled Options)
   else if (slide.type === 'problem') {
     const selectedOptIdx = answers[slide.id];
-    const isLastBeforeResults = currentSlideIndex === slides.length - 2;
+    const isLastQuestion = currentSlideIndex === slides.length - 2;
     nextBtn.disabled = selectedOptIdx === undefined;
-    nextLabel.textContent = isLastBeforeResults ? 'See Career Match' : 'Next';
+    nextBtn.textContent = isLastQuestion ? 'Reveal Career Match →' : 'Next →';
 
     stage.innerHTML = `
       <div class="presentation-card">
-        <div class="problem-meta">
-          <span class="problem-badge">${slide.hobbyIcon} ${slide.problem.badge}</span>
-          <span class="problem-type">${slide.problem.type}</span>
-        </div>
-
-        <div class="problem-box">${slide.problem.prompt}</div>
+        <div class="eyebrow">${slide.hobbyIcon} ${slide.problem.badge} • ${slide.problem.type}</div>
+        <div class="scenario-box">${slide.problem.prompt}</div>
 
         <div class="options-grid-2x2">
           ${slide.problem.options.map((opt, idx) => {
             const isSelected = selectedOptIdx === idx;
             const letter = String.fromCharCode(65 + idx);
             return `
-              <button type="button" class="option-card-btn ${isSelected ? 'is-selected' : ''}" onclick="selectProblemOption('${slide.id}', ${idx})">
-                <span class="option-letter">${letter}</span>
-                <span class="option-text">${opt.text}</span>
+              <button type="button" class="choice-btn ${isSelected ? 'selected' : ''}" onclick="selectProblemOption('${slide.id}', ${idx})">
+                <span class="key-box">${letter}</span>
+                <span>${opt.text}</span>
               </button>
             `;
           }).join('')}
@@ -340,10 +338,10 @@ function renderCurrentSlide() {
     `;
   }
 
-  // SLIDE 4: FINAL CAREER MATCH & ACHIEVEMENT ROADMAP
+  // 4. FINAL CAREER MATCH & HOW TO ACHIEVE THE JOB CARD
   else if (slide.type === 'results') {
     nextBtn.disabled = true;
-    nextLabel.textContent = 'Completed';
+    nextBtn.textContent = 'Completed ✓';
 
     const result = calculateMatch();
 
@@ -351,65 +349,72 @@ function renderCurrentSlide() {
       <div class="presentation-card result-card">
         <div class="result-header">
           <div>
-            <div class="card-eyebrow">Best Career Match</div>
-            <h2 class="result-title">${result.primary.title}</h2>
-            <p class="card-subtitle">${result.primary.tagline}</p>
+            <div class="eyebrow">Best Career Match</div>
+            <h2 class="question-heading" style="margin-bottom: 4px;">${result.primary.title}</h2>
+            <p class="result-tagline">${result.primary.tagline}</p>
           </div>
-          <span class="match-pill">${result.matchScore}% Compatibility</span>
+          <div class="match-pill">
+            <strong>${result.matchScore}%</strong>
+            <span>Compatibility</span>
+          </div>
         </div>
 
         <div class="result-two-col">
-          <div class="result-panel">
-            <div class="panel-label">Career Role Variations</div>
-            <div class="tag-list">
-              ${result.primary.variations.map(v => `<span class="role-tag">${v}</span>`).join('')}
-            </div>
+          <div class="achievement-box">
+            <div class="achievement-title">How to Achieve This Job (Step-by-Step)</div>
+            <ol class="achievement-steps">
+              ${result.primary.howToAchieve.map((stepText, idx) => `
+                <li>
+                  <span class="step-num-badge">${idx + 1}</span>
+                  <span>${stepText}</span>
+                </li>
+              `).join('')}
+            </ol>
           </div>
 
-          <div class="result-panel">
-            <div class="panel-label">Core Competencies Needed</div>
-            <div class="tag-list">
-              ${result.primary.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+          <div class="side-details-box">
+            <div class="detail-panel">
+              <div class="stat-label">Career Role Variations</div>
+              <div class="skills-wrap">
+                ${result.primary.variations.map(v => `<span class="variation-tag">${v}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="detail-panel">
+              <div class="stat-label">Core Skills &amp; Competencies</div>
+              <div class="skills-wrap">
+                ${result.primary.skills.map(s => `<span class="skill-tag">${s}</span>`).join('')}
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="roadmap-box">
-          <h4>How to Achieve This Career</h4>
-          <ol class="roadmap-list">
-            ${result.primary.howToAchieve.map(step => `<li>${step}</li>`).join('')}
-          </ol>
-        </div>
-
-        <div class="result-footer">
-          <span style="color: var(--slate-600);">
-            Runner-up path: <strong style="color: var(--slate-950);">${result.runnerUp.title} (${result.runnerUpScore}%)</strong>
-          </span>
-          <button type="button" class="retake-link" onclick="resetQuiz()">↻ Retake with different hobbies</button>
+        <div class="result-footer-row">
+          <span>Runner-up path: <strong>${result.runnerUp.title} (${result.runnerUpScore}%)</strong></span>
+          <button type="button" class="retake-link" onclick="resetQuiz()">Retake with different hobbies</button>
         </div>
       </div>
     `;
   }
 }
 
-// Keyboard Shortcuts (1-5 for Likert, A-D for Problems, Enter for Next)
 document.addEventListener('keydown', (e) => {
   const slide = slides[currentSlideIndex];
   if (!slide) return;
 
   if (slide.type === 'likert' && ['1', '2', '3', '4', '5'].includes(e.key)) {
-    const matched = likertLabels.find(item => item.score === Number(e.key));
-    if (matched) selectLikert(slide.id, matched.points);
+    selectLikert(slide.id, Number(e.key));
   } else if (slide.type === 'problem') {
-    const keyMap = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
-    const idx = keyMap[e.key.toLowerCase()];
+    const numMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    const idx = numMap[e.key.toLowerCase()];
     if (idx !== undefined && slide.problem.options[idx]) {
       selectProblemOption(slide.id, idx);
     }
-  } else if (e.key === 'Enter' && !document.getElementById('next-btn').disabled) {
+  }
+
+  if (e.key === 'Enter' && !document.getElementById('next-btn').disabled) {
     nextSlide();
   }
 });
 
-// Initialize on page load
 resetQuiz();
