@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerFinder — Career Intelligence Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Full-Width Sticky Header (Matches CareerFinder Navigation) -->
+  <header>
+    <div class="header-inner">
+      <!-- Left: Brand Logo -->
+      <a href="#" onclick="resetQuiz()" class="brand-link">
+        <div class="brand-icon-box">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.1 5.3-5.3 2.1 2.1-5.3 5.3-2.1z" />
+          </svg>
+        </div>
+        <span class="brand-text">
+          <span class="brand-career">Career</span><span class="brand-finder">Finder</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="header-nav">
+        <button type="button" class="nav-link active" onclick="resetQuiz()">Career Quiz</button>
+        <a href="#" class="nav-link" onclick="return false;">Explore Paths</a>
+        <a href="#" class="nav-link" onclick="return false;">Skill Roadmap</a>
+      </nav>
+
+      <!-- Right: Get Started CTA & Mobile Menu Toggle -->
+      <div class="header-right">
+        <button type="button" class="cta-btn" onclick="resetQuiz()">Get Started</button>
+
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Drawer -->
+    <div id="mobile-nav" class="mobile-nav">
+      <button type="button" class="mobile-nav-link active" onclick="resetQuiz(); toggleMobileNav();">Career Quiz</button>
+      <a href="#" class="mobile-nav-link" onclick="toggleMobileNav(); return false;">Explore Paths</a>
+      <a href="#" class="mobile-nav-link" onclick="toggleMobileNav(); return false;">Skill Roadmap</a>
+      <button type="button" class="mobile-cta-btn" onclick="resetQuiz(); toggleMobileNav();">Get Started</button>
+    </div>
+  </header>
+
+  <!-- Non-Scrollable Split Presentation Workspace -->
+  <div class="workspace">
+
+    <!-- Left/Center Presentation Card Stage -->
+    <main class="stage-column">
+      <div id="card-stage" class="card-stage"></div>
+
+      <div id="nav-footer" class="nav-footer">
+        <button id="prev-btn" class="prev-btn" onclick="prevSlide()">← Previous</button>
+        <button id="skip-btn" class="skip-btn" onclick="skipSlide()">Skip question</button>
+        <button id="next-btn" class="next-btn" onclick="nextSlide()">Next →</button>
+      </div>
+    </main>
+
+    <!-- Right Vertical Timeline Stepper -->
+    <aside class="stepper-sidebar">
+      <div>
+        <div class="stepper-top-row">
+          <span class="stepper-header">Assessment Progress</span>
+          <span id="card-badge" class="card-badge">Card 1 of 1</span>
+        </div>
+
+        <div id="stepper-container" class="timeline">
+          <div class="timeline-track"></div>
+          <div id="timeline-fill" class="timeline-fill"></div>
+
+          <div class="step-row active" data-step="0">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">YOUR HOBBIES</div>
+              <div class="step-meta">~ 1 MIN • Multi-select real interests</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="1">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">ACTION LIKELINESS</div>
+              <div class="step-meta">~ 3 MINS • 3 tailored tasks per hobby</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="2">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">PROBLEM SOLVING</div>
+              <div class="step-meta">~ 3 MINS • Real scenarios &amp; calculations</div>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="3">
+            <div class="step-circle">✓</div>
+            <div>
+              <div class="step-title">YOUR CAREER MATCH</div>
+              <div class="step-meta">Role match &amp; achievement path</div>
+              <ul class="step-sublist">
+                <li>• Best-fit role &amp; specialty variations</li>
+                <li>• How to achieve the job step-by-step</li>
+                <li>• Core skills &amp; certifications</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overall-box">
+        <div class="overall-top">
+          <span>Overall Progress</span>
+          <span id="overall-percent">0%</span>
+        </div>
+        <div class="overall-bar-bg">
+          <div id="overall-bar-fill" class="overall-bar-fill"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="quiz-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
